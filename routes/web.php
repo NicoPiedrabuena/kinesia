@@ -38,7 +38,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/professional', ProfessionalDashboardController::class)
         ->middleware('permission:access professional portal')->name('professional.dashboard');
     Route::middleware('permission:access professional portal')->prefix('professional')->name('professional.')->group(function () {
-        Route::redirect('agenda', 'appointments')->name('agenda');
+        Route::get('agenda', [AppointmentController::class, 'index'])->name('agenda');
         Route::resource('appointments', AppointmentController::class)->except('show');
         Route::get('tracking', TrackingController::class)->name('tracking');
         Route::resource('patients', PatientController::class);

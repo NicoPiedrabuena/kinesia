@@ -1,0 +1,6 @@
+<script setup>
+import { Head } from '@inertiajs/vue3'; import PatientLayout from '@/Layouts/PatientLayout.vue';
+defineProps({ appointments: Array });
+const status = { scheduled: 'Programado', confirmed: 'Confirmado', completed: 'Completado', absent: 'Ausente' };
+</script>
+<template><Head title="Calendario" /><PatientLayout title="Calendario"><section v-if="appointments.length" class="space-y-3"><article v-for="appointment in appointments" :key="appointment.id" class="rounded-2xl bg-white p-5 shadow-sm"><p class="text-sm font-semibold uppercase tracking-wide text-teal-700">{{ new Date(appointment.starts_at).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }) }}</p><p class="mt-2 text-xl font-semibold">{{ new Date(appointment.starts_at).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) }}</p><p class="mt-1 text-sm text-slate-500">{{ status[appointment.status] || appointment.status }}<span v-if="appointment.location"> · {{ appointment.location }}</span></p></article></section><div v-else class="rounded-2xl bg-white p-8 text-center text-slate-500 shadow-sm">No tenés turnos programados para los próximos meses.</div></PatientLayout></template>

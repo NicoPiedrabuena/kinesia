@@ -35,4 +35,6 @@ Los tests usan SQLite en memoria según `phpunit.xml`, sin depender de MySQL o R
 
 MVP clínico en desarrollo con autenticación, perfiles, roles y permisos, y áreas profesional/paciente aisladas. Incluye gestión de pacientes, evaluaciones, evoluciones clínicas, biblioteca de ejercicios, creación y asignación de rutinas, ejecución y feedback del paciente, métricas del dashboard, seguimiento profesional y progreso del paciente.
 
-Continúan pendientes la agenda de turnos, el calendario del paciente, la ficha de contacto del profesional y la preparación operativa para producción. La API Sanctum actual solamente expone el usuario autenticado; la experiencia principal se sirve mediante Vue e Inertia.
+También incluye agenda de turnos con control de superposiciones, calendario del paciente y ficha de contacto del profesional. La API Sanctum actual solamente expone el usuario autenticado; la experiencia principal se sirve mediante Vue e Inertia.
+
+La preparación y lista de verificación para producción se documentan en [DEPLOYMENT.md](DEPLOYMENT.md). Antes de un despliegue real se deben completar credenciales, infraestructura, backups y monitoreo del entorno elegido.

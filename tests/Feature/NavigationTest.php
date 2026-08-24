@@ -18,7 +18,7 @@ class NavigationTest extends TestCase
         $user->professional()->create(['first_name' => 'Profesional', 'last_name' => 'Prueba']);
         $user->assignRole('professional');
 
-        foreach (['agenda', 'patients.index', 'evaluations', 'evolutions', 'exercises.index', 'routines.index', 'tracking'] as $section) {
+        foreach (['agenda', 'appointments.index', 'patients.index', 'evaluations', 'evolutions', 'exercises.index', 'routines.index', 'tracking'] as $section) {
             $this->actingAs($user)->get(route("professional.$section"))->assertOk();
         }
     }
