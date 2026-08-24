@@ -1,0 +1,2 @@
+<script setup>import { Head } from '@inertiajs/vue3'; import ProfessionalLayout from '@/Layouts/ProfessionalLayout.vue'; import EvaluationForm from './EvaluationForm.vue'; defineProps({ patient:Object });</script>
+<template><Head title="Nueva evaluación"/><ProfessionalLayout title="Nueva evaluación"><p class="mb-5 text-slate-500">Paciente: <strong>{{ patient.full_name }}</strong></p><EvaluationForm :patient="patient"/></ProfessionalLayout></template>

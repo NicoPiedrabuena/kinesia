@@ -1,0 +1,2 @@
+<script setup>import { Head } from '@inertiajs/vue3'; import ProfessionalLayout from '@/Layouts/ProfessionalLayout.vue'; import AppointmentForm from './AppointmentForm.vue'; defineProps({ appointment: Object, patients: Array });</script>
+<template><Head title="Editar turno" /><ProfessionalLayout title="Editar turno"><AppointmentForm :appointment="appointment" :patients="patients" /></ProfessionalLayout></template>

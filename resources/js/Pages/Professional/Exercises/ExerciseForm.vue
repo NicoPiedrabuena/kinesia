@@ -1,0 +1,17 @@
+<script setup>
+import InputError from '@/Components/InputError.vue';
+const props = defineProps({ form: Object, exercise: { type: Object, default: null } });
+const media = (type) => props.exercise?.media?.find((item) => item.type === type);
+</script>
+<template>
+    <div class="grid gap-5 md:grid-cols-2">
+        <label class="block"><span class="text-sm font-medium">Nombre *</span><input v-model="form.name" class="mt-1 block w-full rounded-xl border-slate-300 focus:border-teal-500 focus:ring-teal-500" /><InputError :message="form.errors.name" class="mt-1" /></label>
+        <label class="block"><span class="text-sm font-medium">Categoría *</span><input v-model="form.category" list="exercise-categories" placeholder="Ej. Fortalecimiento" class="mt-1 block w-full rounded-xl border-slate-300 focus:border-teal-500 focus:ring-teal-500" /><datalist id="exercise-categories"><option value="Fortalecimiento" /><option value="Movilidad" /><option value="Funcional" /><option value="Control motor" /><option value="Estiramiento" /></datalist><InputError :message="form.errors.category" class="mt-1" /></label>
+        <label class="block"><span class="text-sm font-medium">Zona corporal *</span><input v-model="form.body_area" list="body-areas" placeholder="Ej. Hombro" class="mt-1 block w-full rounded-xl border-slate-300 focus:border-teal-500 focus:ring-teal-500" /><datalist id="body-areas"><option value="Cuello" /><option value="Hombro" /><option value="Columna" /><option value="Cadera" /><option value="Miembro superior" /><option value="Miembro inferior" /></datalist><InputError :message="form.errors.body_area" class="mt-1" /></label>
+        <label class="flex items-center gap-3 self-end rounded-xl border border-slate-200 p-3"><input v-model="form.active" type="checkbox" class="rounded border-slate-300 text-teal-600 focus:ring-teal-500" /><span><strong class="block text-sm">Ejercicio activo</strong><small class="text-slate-500">Disponible para incluir en rutinas.</small></span></label>
+        <label class="block md:col-span-2"><span class="text-sm font-medium">Descripción</span><textarea v-model="form.description" rows="3" class="mt-1 block w-full rounded-xl border-slate-300 focus:border-teal-500 focus:ring-teal-500" /><InputError :message="form.errors.description" class="mt-1" /></label>
+        <label class="block md:col-span-2"><span class="text-sm font-medium">Instrucciones</span><textarea v-model="form.instructions" rows="6" placeholder="Describí la ejecución de forma clara y segura." class="mt-1 block w-full rounded-xl border-slate-300 focus:border-teal-500 focus:ring-teal-500" /><InputError :message="form.errors.instructions" class="mt-1" /></label>
+        <label class="block"><span class="text-sm font-medium">Imagen</span><input type="file" accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm" @input="form.image = $event.target.files[0]" /><small v-if="media('image')" class="mt-1 block text-slate-500">Actual: {{ media('image').original_name }}</small><InputError :message="form.errors.image" class="mt-1" /></label>
+        <label class="block"><span class="text-sm font-medium">Video</span><input type="file" accept="video/mp4,video/webm,video/quicktime" class="mt-1 block w-full text-sm" @input="form.video = $event.target.files[0]" /><small v-if="media('video')" class="mt-1 block text-slate-500">Actual: {{ media('video').original_name }}</small><InputError :message="form.errors.video" class="mt-1" /></label>
+    </div>
+</template>
